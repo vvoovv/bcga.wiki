@@ -25,4 +25,4 @@ x-axis is oriented along the initial edge
 
 * z-axis of the shape coordinate system is oriented along z-axis of the global coordinate system:<br>
 x-axis lies in the shape plane **or**<br>
-x-axis is oriented towards x-axis of the global coordinate system
+x-axis is oriented along x-axis of the global coordinate system
