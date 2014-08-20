@@ -14,6 +14,8 @@ Now let's take a closer look at the rule set [simple01.py](https://github.com/vv
 
 ![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/simple01_01.png)
 
+Everything starts from a 2D building outline. A set of small Python functions called rules is applied to generate a 3D model of the building. Each subsequent rule refines the model and adds additional details. Every rule must have a **@rule** decorator. The initial rule is often called _Lot_. It extrudes the 2D building outline and passed the execution to the next rule called _Building_.
+
 ```python
 @rule
 def Lot():
@@ -32,6 +34,8 @@ def Building():
 		top>>Roof()
 	)
 ```
+
+The _Building_ rule decomposed the extruded 3D shape into a front face, a number of side faces and a top face. The execution is passed to the rules _FrontFacade_, _SideFacade_ and _Roof_ respectively. Here is the list of valid selectors (or key words) for the _decompose_ function: _front_, _back_, _left_, _right_, _top_, _bottom_, _side_, _all_. The direction of the face normal in the 3D shape coordinate system is used to determine if the face should be classified as _front_, _back_, _left_, _right_, top or bottom one. The execution is passed to the rule related to the _side_ selector if the face is classified as _front_, _back_, _left_, _right_ one, however the related selector is not present in the _decompose_ function. The execution is passed to the rule related to the _all_ selector, if a more relevant selector is not present in the _decompose_ function.
 
 ![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/simple01_03.png)
 
