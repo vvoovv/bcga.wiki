@@ -55,6 +55,10 @@ def SideFacade():
 	)
 ```
 
+Floors are cut in the _FrontFacade_ and _SideFacade_ rules via the _split_ operation in the vertical direction. First, the ground floor of the height equal to _groundFloorHeight_ is cut. Normally, a front facade has a special design of its ground floor, unlike the other facades which have just an ordinary design of their ground floors. So the execution for the ground floor is passed to the _GroundFloor_ rule in the _FrontFacade_ and to the _Floor_ rule in the _SideFacade_.
+
+Next, the repetitive splits (that's why we have the word _repeat(...)_ in the _split_ operation) are performed to cut the ordinary floors. All remaining space in the vertical direction is used to produce those cuts. But what is the size of a single cut? _floorHeight_? Not really! Notice the word _flt(...)_. It means floating size. So _floorHeight_ gives only approximate height of the ordinary floor. The combination of _repeat(...)_ and _flt(...)_ means that the actual value for _floorHeight_ is calculated in that way, so the number of repetitive splits is equal to a whole number. The execution is passed to the rule _Floor_ for each ordinary floor.
+
 ![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/simple01_04.png)
 
 ```python
