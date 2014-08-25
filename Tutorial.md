@@ -12,6 +12,19 @@ Let's try it ourseves. Activate _Prokitektura_ tab in the Blender Tool shelf. Se
 
 Now let's take a closer look at the rule set [simple01.py](https://github.com/vvoovv/prokitektura-examples/blob/master/examples/simple01.py).
 
+The file starts from the block
+
+```python
+height = param(random(20, 40))
+groundFloorHeight = param(4)
+floorHeight = param(3.5)
+tileWidth = param(3)
+windowColor = param("#0000ff")
+wallColor = "#fefefe"
+```
+
+Here we set some values for the variables used in the rules below. The modifier _param_ defines the related variable as accessible from outside. The values for those variables can be changed in the Blender operator panel. Note, that the variable _wallColor_ does not have the modifier _param_, so it is not presented it the Blender operator panel. Also note, that originally the value for the variable _height_ is chosen randomly between 20 and 40.
+
 ![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/simple01_01.png)
 
 Everything starts from a 2D building outline. A set of small Python functions called rules is applied to generate a 3D model of the building. Each subsequent rule refines the model and adds additional details. Every rule must have a **@rule** decorator. The initial rule is often called _Lot_. It extrudes the 2D building outline and passed the execution to the next rule called _Building_.
