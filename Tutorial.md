@@ -8,7 +8,7 @@ Download the latest version of the addon from [here](https://github.com/vvoovv/p
 ## Example rule set
 Take a look at the [video](http://www.youtube.com/watch?v=qmpAsEqm6mk) to see how the example rule set [simple01.py](https://github.com/vvoovv/prokitektura-examples/blob/master/examples/simple01.py) works.
 
-Let's try it ourseves. Activate _Prokitektura_ tab in the Blender Tool shelf. Set with the help of the Blender file dialog the path to the _simple01.py_ for the input field _Rule file_. Select a building 2D outline. Press _Apply Prokitektura rule_ to apply the selected rule set _simple01.py_ to the selecte building outline. Try to change some parameters listed in the Blender operator panel as shown in the video.
+Let's try it ourselves. Activate _Prokitektura_ tab in the Blender Tool shelf. Set with the help of the Blender file dialog the path to the _simple01.py_ for the input field _Rule file_. Select a building 2D outline. Press _Apply Prokitektura rule_ to apply the selected rule set _simple01.py_ to the selected building outline. Try to change some parameters listed in the Blender operator panel as shown in the video.
 
 Now let's take a closer look at the rule set [simple01.py](https://github.com/vvoovv/prokitektura-examples/blob/master/examples/simple01.py).
 
@@ -27,7 +27,7 @@ Here we set some values for the variables used in the rules below. The modifier 
 
 ![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/simple01_01.png)
 
-Everything starts from a 2D building outline. A set of small Python functions called rules is applied to generate a 3D model of the building. Each subsequent rule refines the model and adds additional details. Every rule must have a **@rule** decorator. The initial rule is often called _Lot_. It extrudes the 2D building outline and passed the execution to the next rule called _Building_.
+Everything starts from a 2D building outline. A set of small Python functions called rules is applied to generate a 3D model of the building. Each subsequent rule refines the model and adds additional details. Every rule must have a **@rule** decorator. The initial rule is often called _Lot_. It extrudes the 2D building outline and passes the execution to the next rule called _Building_.
 
 ```python
 @rule
