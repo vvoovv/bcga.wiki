@@ -50,13 +50,14 @@ def Building():
 	)
 ```
 
-The _Building_ rule decomposed the extruded 3D shape into a front face, a number of side faces and a top face. The execution is passed to the rules _FrontFacade_, _SideFacade_ and _Roof_ respectively. Here is the list of valid selectors (or key words) for the _decompose_ function: _front_, _back_, _left_, _right_, _top_, _bottom_, _side_, _all_. The direction of the face normal in the 3D shape coordinate system is used to determine if the face should be classified as _front_, _back_, _left_, _right_, top or bottom one. The execution is passed to the rule related to the _side_ selector if the face is classified as _front_, _back_, _left_, _right_ one, however the related selector is not present in the _decompose_ function. The execution is passed to the rule related to the _all_ selector, if a more relevant selector is not present in the _decompose_ function.
+The _Building_ rule decomposes the extruded 3D shape into a front face, a number of side faces and a top face. The execution is passed to the rules _FrontFacade_, _SideFacade_ and _Roof_ respectively. Here is the list of valid selectors (or key words) for the _decompose_ function: _front_, _back_, _left_, _right_, _top_, _bottom_, _side_, _all_. The direction of the face normal in the 3D shape coordinate system is used to determine if the face should be classified as _front_, _back_, _left_, _right_, _top_ or _bottom_ one. The execution is passed to the rule related to the _side_ selector if the face is classified as _front_, _back_, _left_, _right_ one, **and** the related selector is not present in the _decompose_ function. The execution is passed to the rule related to the _all_ selector, if a more relevant selector is not present in the _decompose_ function.
 
 ![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/simple01_03.png)
 
 ```python
 @rule
 def FrontFacade():
+	texture("MarekSeamlessBrick003.jpg", 0.5, 0.5)
 	split(y).into(
 		groundFloorHeight>>GroundFloor(),
 		repeat(flt(floorHeight)>>Floor())
@@ -64,15 +65,22 @@ def FrontFacade():
 
 @rule
 def SideFacade():
+	color(wallColor)
 	split(y).into(
 		groundFloorHeight>>Floor(),
 		repeat(flt(floorHeight)>>Floor())
 	)
 ```
 
-Floors are cut in the _FrontFacade_ and _SideFacade_ rules via the _split_ operation in the vertical direction. First, the ground floor of the height equal to _groundFloorHeight_ is cut. Normally, a front facade has a special design of its ground floor, unlike the other facades which have just an ordinary design of their ground floors. So the execution for the ground floor is passed to the _GroundFloor_ rule in the _FrontFacade_ and to the _Floor_ rule in the _SideFacade_.
+Floors are cut in the _FrontFacade_ and _SideFacade_ rules via the _split_ operation in the vertical direction. First, the ground floor with the height equal to _groundFloorHeight_ is cut. Normally, a front facade has a special design of its ground floor, unlike the other facades which have just an ordinary design of their ground floors. So the execution for the ground floor is passed to the _GroundFloor_ rule in the _FrontFacade_ and to the _Floor_ rule in the _SideFacade_.
 
 Next, the repetitive splits (that's why we have the modifier _repeat(...)_ in the _split_ operation) are performed to cut the ordinary floors. All remaining space in the vertical direction is used to produce those cuts. But what is the size of a single cut? _floorHeight_? Not really! Notice the modifier _flt(...)_. It means floating size. So _floorHeight_ gives only approximate height of the ordinary floor. The combination of the _repeat(...)_ and _flt(...)_ modifiers means that the actual value for _floorHeight_ is calculated in that way, so the number of repetitive splits is equal to a whole number. The execution is passed to the rule _Floor_ for each ordinary floor.
+
+We intentionally skipped the functions _texture(...)_ and _color(...)_. It is time to discuss them. The function _texture(...)_ assigns the specified texture to the current shape and to all child shapes. It has the following signature:
+
+	texture(image, realWidth, realHeight)
+
+Here _image_ is the image file name in the _assets_ directory next to the Prokitektura rules file. _realWidth_ and _realHeight_ are the width and the height of the texture image in the Prokitektura global coordinate system. Both _realWidth_ and _realHeight_ are expressed in the Prokitektura units (i.e. in meters).
 
 ![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/simple01_04.png)
 
