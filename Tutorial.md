@@ -87,11 +87,12 @@ Here _image_ is the image file name in the _assets_ directory next to the Prokit
 ```python
 @rule
 def GroundFloor():
+	texture("MarekBrick002.jpg", 0.5, 0.5)
 	split(x).into(
-		1>>Wall(),
+		1>>SideWall(),
 		repeat(flt(tileWidth)>>Tile()),
 		flt(tileWidth)>>EntranceTile(),
-		1>>Wall()
+		1>>SideWall()
 	)
 ```
 
