@@ -80,9 +80,9 @@ We intentionally skipped the operators _texture(...)_ and _color(...)_. It is ti
 
 	texture(image, realWidth, realHeight)
 
-Here _image_ is the image file name in the _assets_ directory next to the Prokitektura rules file. _realWidth_ and _realHeight_ are the width and the height of the texture image in the Prokitektura global coordinate system. Both _realWidth_ and _realHeight_ are expressed in the Prokitektura units (i.e. in meters). Texture image and related uv-coordinates are inherited by all child shapes unless overridden by another _texture(...)_ or _color(...)_ call.
+Here _image_ is the image file name in the _assets_ directory next to the Prokitektura rules file. _realWidth_ and _realHeight_ are the width and the height of the texture image in the Prokitektura global coordinate system. Both _realWidth_ and _realHeight_ are expressed in the Prokitektura units (i.e. in meters). Texture image and related uv-coordinates are inherited by all child shapes unless overridden by another _texture(...)_ or _color(...)_ call. In accordance with that fact, that all floors in the front faced are textured with the image [MarekSeamlessBrick003.jpg](https://github.com/vvoovv/prokitektura-examples/blob/master/examples/assets/MarekSeamlessBrick003.jpg).
 
-Similarly, the operator _color(...)_ sets the specified color (namely, diffuse color) for the current shape. The color is inherited by all child shapes unless overridden by another _texture(...)_ or _color(...)_ call.
+Similarly, the operator _color(...)_ sets the specified color (namely, diffuse color) for the current shape. The color is inherited by all child shapes unless overridden by another _texture(...)_ or _color(...)_ call. In accordance with that fact, all floors of all side facades are colored in grey (_#fefefe_).
 
 ![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/simple01_04.png)
 
