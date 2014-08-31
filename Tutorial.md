@@ -98,7 +98,7 @@ def GroundFloor():
 	)
 ```
 
-Let's see what the rule _GroundFloor_ does. Here we have the _split_ operation performed in the horizontal direction. A small margin (1 meter) is set on the left and on the right. The remaining space is split into sections with floating (note the use of _flt(...)_ modifier) with approximate width _tileWidth_. We use the rightmost section for the entrance. The remaing space is split into a number of ordinary sections used for windows. Note again the use of the combination of the _repeat(...)_ and _flt(...)_ modifiers to ensure that the number of repetitive splits is equal to a whole number.
+Let's see what the rule _GroundFloor_ does. First, we override the [MarekSeamlessBrick003.jpg](https://github.com/vvoovv/prokitektura-examples/blob/master/examples/assets/MarekSeamlessBrick003.jpg) with the texture [MarekBrick002.jpg](https://github.com/vvoovv/prokitektura-examples/blob/master/examples/assets/MarekBrick002.jpg). The new texture is applied to the ground floor of the front facade and to all its child shapes. Then we have the _split_ operation performed in the horizontal direction. A small margin (1 meter) is set on the left and on the right. The remaining space is split into sections with approximate width _tileWidth_ (note the use of _flt(...)_ modifier). We use the rightmost section for the entrance. The remaing space is split into a number of ordinary sections used for windows. Note again the use of the combination of the _repeat(...)_ and _flt(...)_ modifiers to ensure that the number of repetitive splits is equal to a whole number.
 
 ![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/simple01_05.png)
 
