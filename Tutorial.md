@@ -98,7 +98,7 @@ def GroundFloor():
 	)
 ```
 
-Let's see what the rule _GroundFloor_ does. First, we override the texture [MarekSeamlessBrick003.jpg](https://github.com/vvoovv/prokitektura-examples/blob/master/examples/assets/MarekSeamlessBrick003.jpg) with the texture [MarekBrick002.jpg](https://github.com/vvoovv/prokitektura-examples/blob/master/examples/assets/MarekBrick002.jpg). The new texture is applied to the ground floor of the front facade and to all its child shapes. Then we have the _split_ operation performed in the horizontal direction. A small margin (1 meter) is set on the left and on the right. The remaining space is split into sections with approximate width _tileWidth_ (note the use of _flt(...)_ modifier). We use the rightmost section for the entrance. The remaing space is split into a number of ordinary sections used for windows. Note again the use of the combination of the _repeat(...)_ and _flt(...)_ modifiers to ensure that the number of repetitive splits is equal to a whole number.
+Let's see what the rule _GroundFloor_ does. First, we override the texture [MarekSeamlessBrick003.jpg](https://github.com/vvoovv/prokitektura-examples/blob/master/examples/assets/MarekSeamlessBrick003.jpg) with the texture [MarekBrick002.jpg](https://github.com/vvoovv/prokitektura-examples/blob/master/examples/assets/MarekBrick002.jpg). The new texture is applied to the ground floor of the front facade and to all its child shapes. Then we have the _split_ operation performed in the horizontal direction. A small margin (1 meter) is set on the left and on the right. The execution for the margin is passed to the rule _SideWall_. The remaining space is split into sections with approximate width _tileWidth_ (note the use of _flt(...)_ modifier). We use the rightmost section for the entrance. The remaing space is split into a number of ordinary sections used for windows. Note again the use of the combination of the _repeat(...)_ and _flt(...)_ modifiers to ensure that the number of repetitive splits is equal to a whole number.
 
 ![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/simple01_05.png)
 
@@ -122,9 +122,41 @@ def EntranceTile():
 
 Let's start from the rule _EntranceTile_. It cuts a door in the rightmost section of the ground floor. First, we split the shape into 3 parts in the horizontal direction. The width of the middle part is equal to 2 meters. The remaing space on the left and on the right will be used for the door wall to be defined in the rule _DoorWall_. Note the use of _flt(...)_ modifier to define a floating size for a cut. The middle part is in turn split into 2 parts in the vertical direction. The lower part with the height 2.5 meters will be used for a door to be defined in the rule _Door_. The rest of the space will be used for the upper part to be defined in the rule _DoorWall_. Note again the use of _flt(...)_ modifier to define a floating size for a cut.
 
-The content of the rule _Tile_ should be now quite clear. Here the middle part is split into 3 parts.
+The content of the rule _Tile_ should be now quite clear. Note that the middle part is split into 3 parts here.
 
 ![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/simple01_06.png)
+
+```python
+@rule
+def Window():
+	texture("MarekPlainWindow00003.jpg")
+
+@rule	
+def Door():
+	texture("431px-PL20F1SzczecinPlasticDoorRed.jpg")
+
+@rule
+def Wall():
+	pass
+
+@rule
+def SideWall():
+	texture("MarekBrick004.jpg", 0.625, 0.625)
+
+@rule
+def DoorWall():
+	texture("MarekBrick004.jpg", 0.625, 0.625)
+```
+
+We need to consider the rules _Window_, _Door_, _Wall_, _SideWall_, _DoorWall_ to finish the ground floor of the front facade.
+
+In the rule _Window_ we set the texture [MarekPlainWindow00003.jpg](https://github.com/vvoovv/prokitektura-examples/blob/master/examples/assets/MarekPlainWindow00003.jpg) for a window. Note that we don't specify the width and the height of the texture image in the Prokitektura global coordinate system. In this case the width and the height are assumed to equal to the width and height of the related shape (i.e. the window). So the texture image will be stretched or shrunk accordingly to fit the image to the related shape.
+
+Similarly we set the texture [431px-PL20F1SzczecinPlasticDoorRed.jpg](https://github.com/vvoovv/prokitektura-examples/blob/master/examples/assets/431px-PL20F1SzczecinPlasticDoorRed.jpg) for the door.
+
+The rule _Wall_ does nothing. All assigned textures with uv-coordinates are preserved for the related shape.
+
+The rule _SideWall_ and _DoorWall_ override the previously set textures with the texture [MarekBrick004.jpg](https://github.com/vvoovv/prokitektura-examples/blob/master/examples/assets/MarekBrick004.jpg).
 
 The other rules in the [simple01.py](https://github.com/vvoovv/prokitektura-examples/blob/master/examples/simple01.py) should be clear now.
 
