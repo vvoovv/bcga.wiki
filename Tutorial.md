@@ -80,7 +80,7 @@ We intentionally skipped the operators _texture(...)_ and _color(...)_. It is ti
 
 	texture(image, realWidth, realHeight)
 
-Here _image_ is the image file name in the _assets_ directory next to the Prokitektura rules file. _realWidth_ and _realHeight_ are the width and the height of the texture image in the Prokitektura global coordinate system. Both _realWidth_ and _realHeight_ are expressed in the Prokitektura units (i.e. in meters). Texture image and related uv-coordinates are inherited by all child shapes unless overridden by another _texture(...)_ or _color(...)_ call. In accordance with that fact, that all floors in the front faced are textured with the image [MarekSeamlessBrick003.jpg](https://github.com/vvoovv/prokitektura-examples/blob/master/examples/assets/MarekSeamlessBrick003.jpg).
+Here _image_ is the image file name in the _assets_ directory next to the Prokitektura rules file. _realWidth_ and _realHeight_ are the width and the height of the texture image in the Prokitektura global coordinate system. Both _realWidth_ and _realHeight_ are expressed in the Prokitektura units (i.e. in meters). Texture image and related uv-coordinates are inherited by all child shapes unless overridden by another _texture(...)_ or _color(...)_ call. In accordance with that fact, all floors in the front faced are textured with the image [MarekSeamlessBrick003.jpg](https://github.com/vvoovv/prokitektura-examples/blob/master/examples/assets/MarekSeamlessBrick003.jpg).
 
 Similarly, the operator _color(...)_ sets the specified color (namely, diffuse color) for the current shape. The color is inherited by all child shapes unless overridden by another _texture(...)_ or _color(...)_ call. In accordance with that fact, all floors of all side facades are colored in grey (_#fefefe_).
 
@@ -98,9 +98,31 @@ def GroundFloor():
 	)
 ```
 
-Let's see what the rule _GroundFloor_ does. First, we override the [MarekSeamlessBrick003.jpg](https://github.com/vvoovv/prokitektura-examples/blob/master/examples/assets/MarekSeamlessBrick003.jpg) with the texture [MarekBrick002.jpg](https://github.com/vvoovv/prokitektura-examples/blob/master/examples/assets/MarekBrick002.jpg). The new texture is applied to the ground floor of the front facade and to all its child shapes. Then we have the _split_ operation performed in the horizontal direction. A small margin (1 meter) is set on the left and on the right. The remaining space is split into sections with approximate width _tileWidth_ (note the use of _flt(...)_ modifier). We use the rightmost section for the entrance. The remaing space is split into a number of ordinary sections used for windows. Note again the use of the combination of the _repeat(...)_ and _flt(...)_ modifiers to ensure that the number of repetitive splits is equal to a whole number.
+Let's see what the rule _GroundFloor_ does. First, we override the texture [MarekSeamlessBrick003.jpg](https://github.com/vvoovv/prokitektura-examples/blob/master/examples/assets/MarekSeamlessBrick003.jpg) with the texture [MarekBrick002.jpg](https://github.com/vvoovv/prokitektura-examples/blob/master/examples/assets/MarekBrick002.jpg). The new texture is applied to the ground floor of the front facade and to all its child shapes. Then we have the _split_ operation performed in the horizontal direction. A small margin (1 meter) is set on the left and on the right. The remaining space is split into sections with approximate width _tileWidth_ (note the use of _flt(...)_ modifier). We use the rightmost section for the entrance. The remaing space is split into a number of ordinary sections used for windows. Note again the use of the combination of the _repeat(...)_ and _flt(...)_ modifiers to ensure that the number of repetitive splits is equal to a whole number.
 
 ![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/simple01_05.png)
+
+```python
+@rule
+def Tile():
+	split(x).into(
+		flt(1)>>Wall(),
+		2>>split(y).into(1>>Wall(), 1.5>>Window(), flt(1)>>Wall()),
+		flt(1)>>Wall()
+	)
+
+@rule
+def EntranceTile():
+	split(x).into(
+		flt(1)>>DoorWall(),
+		2>>split(y).into(2.5>>Door(), flt(2)>>DoorWall()),
+		flt(1)>>DoorWall()
+	)
+```
+
+Let's start from the rule _EntranceTile_. It cuts a door in the rightmost section of the ground floor. First, we split the shape into 3 parts in the horizontal direction. The width of the middle part is equal to 2 meters. The remaing space on the left and on the right will be used for the door wall to be defined in the rule _DoorWall_. Note the use of _flt(...)_ modifier to define a floating size for a cut. The middle part is in turn split into 2 parts in the vertical direction. The lower part with the height 2.5 meters will be used for a door to be defined in the rule _Door_. The rest of the space will be used for the upper part to be defined in the rule _DoorWall_. Note again the use of _flt(...)_ modifier to define a floating size for a cut.
+
+The content of the rule _Tile_ should be now quite clear. Here the middle part is split into 3 parts.
 
 ![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/simple01_06.png)
 
