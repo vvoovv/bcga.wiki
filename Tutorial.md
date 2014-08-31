@@ -19,8 +19,8 @@ height = param(random(20, 40))
 groundFloorHeight = param(4)
 floorHeight = param(3.5)
 tileWidth = param(3)
-windowColor = param("#0000ff")
-wallColor = "#fefefe"
+wallColor = param("#fefefe")
+roofColor = "#eeeeee"
 ```
 
 Here we set some values for the variables used in the rules below. The modifier _param_ defines the related variable as accessible from outside. The values for those variables can be changed in the Blender operator panel. Note, that the variable _wallColor_ does not have the modifier _param_, so it is not presented it the Blender operator panel. Also note, that originally the value for the variable _height_ is chosen randomly between 20 and 40.
