@@ -6,7 +6,7 @@ Download the latest version of the addon from [here](https://github.com/vvoovv/p
 * Download an example prokitektura rule set [simple01.py](https://github.com/vvoovv/prokitektura-examples/blob/master/examples/simple01.py)
 
 ## Example rule set
-Take a look at the [video](http://www.youtube.com/watch?v=qmpAsEqm6mk) to see how the example rule set [simple01.py](https://github.com/vvoovv/prokitektura-examples/blob/master/examples/simple01.py) works.
+Take a look at the [video](https://www.youtube.com/watch?v=GixKhqrdANs) to see how the example rule set [simple01.py](https://github.com/vvoovv/prokitektura-examples/blob/master/examples/simple01.py) works.
 
 Let's try it ourselves. Activate _Prokitektura_ tab in the Blender Tool shelf. Set with the help of the Blender file dialog the path to the _simple01.py_ for the input field _Rule file_. Select a building 2D outline. Press _Apply Prokitektura rule_ to apply the selected rule set _simple01.py_ to the selected building outline. Try to change some parameters listed in the Blender operator panel as shown in the video.
 
@@ -87,12 +87,16 @@ def GroundFloor():
 
 Let's see what the rule _GroundFloor_ does. Here we have the _split_ operation performed in the horizontal direction. A small margin (1 meter) is set on the left and on the right. The remaining space is split into sections with floating (note the use of _flt(...)_ modifier) with approximate width _tileWidth_. We use the rightmost section for the entrance. The remaing space is split into a number of ordinary sections used for windows. Note again the use of the combination of the _repeat(...)_ and _flt(...)_ modifiers to ensure that the number of repetitive splits is equal to a whole number.
 
+![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/simple01_05.png)
+
+![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/simple01_06.png)
+
 The other rules in the [simple01.py](https://github.com/vvoovv/prokitektura-examples/blob/master/examples/simple01.py) should be clear now.
 
 Here is what we get at the end:
 
-![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/simple01_05.png)
+![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/simple01_07.png)
 
 Note, that the same set of rules can be applied to a more complex 2D building outline:
 
-![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/simple01_06.png)
+![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/simple01_08.png)
