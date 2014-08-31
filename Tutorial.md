@@ -3,7 +3,7 @@ Download the latest version of the addon from [here](https://github.com/vvoovv/p
 * _File → User Preferences... → Addons → Install from File..._
 * Find the file in your file system and press _Install from File..._ button
 * Enable the addon by checking the _Enable an addon_
-* Download an example prokitektura rule set [simple01.py](https://github.com/vvoovv/prokitektura-examples/blob/master/examples/simple01.py)
+* [Download](https://github.com/vvoovv/prokitektura-examples/archive/master.zip) example prokitektura rule sets and unpack the zip archive
 
 ## Example rule set
 Take a look at the [video](https://www.youtube.com/watch?v=GixKhqrdANs) to see how the example rule set [simple01.py](https://github.com/vvoovv/prokitektura-examples/blob/master/examples/simple01.py) works.
@@ -23,7 +23,7 @@ wallColor = param("#fefefe")
 roofColor = "#eeeeee"
 ```
 
-Here we set some values for the variables used in the rules below. The modifier _param_ defines the related variable as accessible from outside. The values for those variables can be changed in the Blender operator panel. Note, that the variable _wallColor_ does not have the modifier _param_, so it is not presented it the Blender operator panel. Also note, that originally the value for the variable _height_ is chosen randomly between 20 and 40.
+Here we set some values for the variables used in the rules below. The modifier _param_ defines the related variable as accessible from outside. The values for those variables can be changed in the Blender operator panel. Note, that the variable _roofColor_ does not have the modifier _param_, so it is not presented it the Blender operator panel. Also note, that originally the value for the variable _height_ is chosen randomly between 20 and 40.
 
 ![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/simple01_01.png)
 
