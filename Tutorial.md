@@ -136,10 +136,6 @@ def Door():
 	texture("431px-PL20F1SzczecinPlasticDoorRed.jpg")
 
 @rule
-def Wall():
-	pass
-
-@rule
 def SideWall():
 	texture("MarekBrick004.jpg", 0.625, 0.625)
 
@@ -148,13 +144,11 @@ def DoorWall():
 	texture("MarekBrick004.jpg", 0.625, 0.625)
 ```
 
-We need to consider the rules _Window_, _Door_, _Wall_, _SideWall_, _DoorWall_ to finish the ground floor of the front facade.
+We need to consider the rules _Window_, _Door_, _SideWall_, _DoorWall_ to finish the ground floor of the front facade.
 
 In the rule _Window_ we set the texture [MarekPlainWindow00003.jpg](https://github.com/vvoovv/prokitektura-examples/blob/master/examples/assets/MarekPlainWindow00003.jpg) for a window. Note that we don't specify the width and the height of the texture image in the Prokitektura global coordinate system. In this case the width and the height are assumed to equal to the width and height of the related shape (i.e. the window). So the texture image will be stretched or shrunk accordingly to fit the image to the related shape.
 
 Similarly we set the texture [431px-PL20F1SzczecinPlasticDoorRed.jpg](https://github.com/vvoovv/prokitektura-examples/blob/master/examples/assets/431px-PL20F1SzczecinPlasticDoorRed.jpg) for the door.
-
-The rule _Wall_ does nothing. All assigned textures with uv-coordinates are preserved for the related shape.
 
 The rule _SideWall_ and _DoorWall_ override the previously set textures with the texture [MarekBrick004.jpg](https://github.com/vvoovv/prokitektura-examples/blob/master/examples/assets/MarekBrick004.jpg).
 
