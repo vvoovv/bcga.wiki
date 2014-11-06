@@ -106,9 +106,9 @@ Let's see what the rule _GroundFloor_ does. First, we override the texture [Mare
 @rule
 def Tile():
 	split(x,
-		flt(1)>>Wall(),
-		2>>split(y, 1>>Wall(), 1.5>>Window(), flt(1)>>Wall()),
-		flt(1)>>Wall()
+		flt(1),
+		2>>split(y, 1, 1.5>>Window(), flt(1)),
+		flt(1)
 	)
 
 @rule
@@ -122,7 +122,7 @@ def EntranceTile():
 
 Let's start from the rule _EntranceTile_. It cuts a door in the rightmost section of the ground floor. First, we split the shape into 3 parts in the horizontal direction. The width of the middle part is equal to 2 meters. The remaing space on the left and on the right will be used for the door wall to be defined in the rule _DoorWall_. Note the use of _flt(...)_ modifier to define a floating size for a cut. The middle part is in turn split into 2 parts in the vertical direction. The lower part with the height 2.5 meters will be used for a door to be defined in the rule _Door_. The rest of the space will be used for the upper part to be defined in the rule _DoorWall_. Note again the use of _flt(...)_ modifier to define a floating size for a cut.
 
-The content of the rule _Tile_ should be now quite clear. Note that the middle part is split into 3 parts here.
+The content of the rule _Tile_ should be now quite clear. The middle part is split into 3 parts here. Note that we don't supply a rule for the most of cut definitions. If no rule is given for a cut definition, the cut is simply done without any subsequent action on the cut. A material, if any, is simply inherited from the parent shape in that case.
 
 ![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/simple01_06.png)
 
