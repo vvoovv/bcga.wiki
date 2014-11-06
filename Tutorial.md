@@ -43,7 +43,7 @@ def Lot():
 ```python
 @rule
 def Building():
-	decompose().into(
+	decompose(
 		front>>FrontFacade(),
 		side>>SideFacade(),
 		top>>Roof()
@@ -58,7 +58,7 @@ The _Building_ rule decomposes the extruded 3D shape into a front face, a number
 @rule
 def FrontFacade():
 	texture("MarekSeamlessBrick003.jpg", 0.5, 0.5)
-	split(y).into(
+	split(y,
 		groundFloorHeight>>GroundFloor(),
 		repeat(flt(floorHeight)>>Floor())
 	)
@@ -66,7 +66,7 @@ def FrontFacade():
 @rule
 def SideFacade():
 	color(wallColor)
-	split(y).into(
+	split(y,
 		groundFloorHeight>>Floor(),
 		repeat(flt(floorHeight)>>Floor())
 	)
@@ -90,7 +90,7 @@ Similarly, the operator _color(...)_ sets the specified color (namely, diffuse c
 @rule
 def GroundFloor():
 	texture("MarekBrick002.jpg", 0.5, 0.5)
-	split(x).into(
+	split(x,
 		1>>SideWall(),
 		repeat(flt(tileWidth)>>Tile()),
 		flt(tileWidth)>>EntranceTile(),
@@ -105,17 +105,17 @@ Let's see what the rule _GroundFloor_ does. First, we override the texture [Mare
 ```python
 @rule
 def Tile():
-	split(x).into(
+	split(x,
 		flt(1)>>Wall(),
-		2>>split(y).into(1>>Wall(), 1.5>>Window(), flt(1)>>Wall()),
+		2>>split(y, 1>>Wall(), 1.5>>Window(), flt(1)>>Wall()),
 		flt(1)>>Wall()
 	)
 
 @rule
 def EntranceTile():
-	split(x).into(
+	split(x,
 		flt(1)>>DoorWall(),
-		2>>split(y).into(2.5>>Door(), flt(2)>>DoorWall()),
+		2>>split(y, 2.5>>Door(), flt(2)>>DoorWall()),
 		flt(1)>>DoorWall()
 	)
 ```
