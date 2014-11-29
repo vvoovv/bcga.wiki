@@ -12,7 +12,7 @@ Let's apply _extrude2(...)_ operator with the following signature:
 extrude2(
     0.2, 3,
     0.4, 5,
-    cap2>>MyRule()
+    cap2>>MyRule() # optional
 )
 ```
 ![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/extrude2/symmetric.png)
