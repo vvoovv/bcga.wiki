@@ -44,7 +44,7 @@ After optional rule or operator settings keyword arguments can be optionally set
 
 All allowed special words to set a rule or an operator and all allowed keyword arguments are listed in the tables below.
 
-Allowed special words to set a rule or an operator:
+##### Allowed special words to set a rule or an operator
 
 Special word | Description
 --- | ---
@@ -55,7 +55,7 @@ cap1 | A rule or an operator for the lower cap if _axis=x_ or the left cap if _a
 cap2 | A rule or an operator for the upper cap if _axis=x_ or the right cap if _axis=y_.
 cap | A rule or an operator for both lower and upper caps if _axis=x_ or both left and right caps if _axis=y_.
 
-Allowed keyword arguments:
+##### Allowed keyword arguments
 
 Keyword | Default value | Description
 --- | --- | ---
@@ -64,3 +64,51 @@ axis | x | Coordinate axis along the original shape. Possible values are _x_ or 
 inheritMaterialSection | False | All rectangular sections inherit material of the original shape.
 inheritMaterialCap | False | Both caps inherit material of the original shape.
 inheritMaterialAll | False | All rectangular sections and both caps inherit material of the original shape.
+
+##### Examples
+```python
+extrude2(
+    0.2, 3,
+    0.4, 5,
+    section>>SectionRule(),
+    cap1>>delete(),
+    cap2>>MyRule(),
+    symmetric=False
+)
+```
+![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/extrude2/symmetric_false_section.png)
+
+_SectionRule()_ sets magenta color.
+
+___
+
+```python
+extrude2(
+    0.2, 3 >>MyRule1(),
+    0.4, 5 >>MyRule2(),
+    middle>>MiddleRule(),
+    cap1>>delete(),
+    cap2>>MyRule()
+)
+```
+![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/extrude2/middle.png)
+
+_MiddleRule()_ sets light blue color.
+
+___
+
+```python
+extrude2(
+    0.2, 3 >>MyRule1(),
+    0.4, 5,
+    section>>SectionRule(),
+    last>>LastRule(),
+    cap1>>delete(),
+    cap2>>MyRule(),
+    symmetric=False
+)
+```
+![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/extrude2/symmetric_false_section_last.png)
+
+SectionRule() sets magenta color.
+LastRule() sets light blue color.
