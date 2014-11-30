@@ -8,7 +8,6 @@ Axis _x_ of the shape coordinate system is oriented along the lower edge of the 
 
 Let's apply _extrude2(...)_ operator with the following signature:
 ```python
-@rule
 extrude2(
     0.2, 3,
     0.4, 5,
@@ -28,6 +27,18 @@ A coordinate along the original shape can take values beyond _0_ and _1_. A coor
 After coordinates for extrusion are defined, rules or operators for some sections or caps can be optionally set. The special word _cap1_ sets a rule or an operator for the lower cap. The special word _cap2_ sets a rule or an operator for the upper cap. The special word _cap_ sets a rule or an operator for both lower and upper caps.
 
 In our example we set a rule _MyRule()_ for the upper cap. That rule applies green color to the upper cap.
+
+It is possible to set a rule or an operator for a specific section in the following way:
+```python
+extrude2(
+    0.2, 3 >>MyRule1(),
+    0.4, 5 >>MyRule2(),
+    cap2>>MyRule()
+)
+```
+![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/extrude2/sections.png)
+
+In the that example the rule _MyRule1()_ is applied to the first section. _MyRule1()_ sets blue color to the first section. Similarly, _MyRule2()_ is applied to the second section. _MyRule2()_ sets yellowish color to the second section. Since the extruded shape is symmetrical by default, _MyRule1()_ is also applied to the last section and _MyRule2()_ is also applied to the penultimate one.
 
 After optional rule or operator settings keyword arguments can be optionally set.
 
