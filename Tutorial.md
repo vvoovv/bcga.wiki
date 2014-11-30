@@ -69,19 +69,19 @@ As an additional exercise try to replace the original version of _Lot_ rule with
 ```python
 @rule
 def FrontFacade():
-	texture("MarekSeamlessBrick003.jpg", 0.5, 0.5)
-	split(y,
-		groundFloorHeight>>GroundFloor(),
-		repeat(flt(floorHeight)>>Floor())
-	)
+    texture("MarekSeamlessBrick003.jpg", 0.5, 0.5)
+    split(y,
+        groundFloorHeight>>GroundFloor(),
+        repeat(flt(floorHeight)>>Floor())
+    )
 
 @rule
 def SideFacade():
-	color(wallColor)
-	split(y,
-		groundFloorHeight>>Floor(),
-		repeat(flt(floorHeight)>>Floor())
-	)
+    color(wallColor)
+    split(y,
+        groundFloorHeight>>Floor(),
+        repeat(flt(floorHeight)>>Floor())
+    )
 ```
 
 Floors are cut in the _FrontFacade_ and _SideFacade_ rules via the _split_ operator in the vertical direction. First, the ground floor with the height equal to _groundFloorHeight_ is cut. Normally, a front facade has a special design of its ground floor, unlike the other facades which have just an ordinary design of their ground floors. So the execution for the ground floor is passed to the _GroundFloor_ rule in the _FrontFacade_ and to the _Floor_ rule in the _SideFacade_.
@@ -101,13 +101,13 @@ Similarly, the operator _color(...)_ sets the specified color (namely, diffuse c
 ```python
 @rule
 def GroundFloor():
-	texture("MarekBrick002.jpg", 0.5, 0.5)
-	split(x,
-		1>>SideWall(),
-		repeat(flt(tileWidth)>>Tile()),
-		flt(tileWidth)>>EntranceTile(),
-		1>>SideWall()
-	)
+    texture("MarekBrick002.jpg", 0.5, 0.5)
+    split(x,
+        1>>SideWall(),
+        repeat(flt(tileWidth)>>Tile()),
+        flt(tileWidth)>>EntranceTile(),
+        1>>SideWall()
+    )
 ```
 
 Let's see what the rule _GroundFloor_ does. First, we override the texture [MarekSeamlessBrick003.jpg](https://github.com/vvoovv/prokitektura-examples/blob/master/examples/assets/MarekSeamlessBrick003.jpg) with the texture [MarekBrick002.jpg](https://github.com/vvoovv/prokitektura-examples/blob/master/examples/assets/MarekBrick002.jpg). The new texture is applied to the ground floor of the front facade and to all its child shapes. Then we have the _split_ operation performed in the horizontal direction. A small margin (1 meter) is set on the left and on the right. The execution for the margin is passed to the rule _SideWall_. The remaining space is split into sections with approximate width _tileWidth_ (note the use of _flt(...)_ modifier). We use the rightmost section for the entrance. The remaing space is split into a number of ordinary sections used for windows. Note again the use of the combination of the _repeat(...)_ and _flt(...)_ modifiers to ensure that the number of repetitive splits is equal to a whole number.
@@ -117,19 +117,19 @@ Let's see what the rule _GroundFloor_ does. First, we override the texture [Mare
 ```python
 @rule
 def Tile():
-	split(x,
-		flt(1),
-		2>>split(y, 1, 1.5>>Window(), flt(1)),
-		flt(1)
-	)
+    split(x,
+        flt(1),
+        2>>split(y, 1, 1.5>>Window(), flt(1)),
+        flt(1)
+    )
 
 @rule
 def EntranceTile():
-	split(x,
-		flt(1)>>DoorWall(),
-		2>>split(y, 2.5>>Door(), flt(2)>>DoorWall()),
-		flt(1)>>DoorWall()
-	)
+    split(x,
+        flt(1)>>DoorWall(),
+        2>>split(y, 2.5>>Door(), flt(2)>>DoorWall()),
+        flt(1)>>DoorWall()
+    )
 ```
 
 Let's start from the rule _EntranceTile_. It cuts a door in the rightmost section of the ground floor. First, we split the shape into 3 parts in the horizontal direction. The width of the middle part is equal to 2 meters. The remaing space on the left and on the right will be used for the door wall to be defined in the rule _DoorWall_. Note the use of _flt(...)_ modifier to define a floating size for a cut. The middle part is in turn split into 2 parts in the vertical direction. The lower part with the height 2.5 meters will be used for a door to be defined in the rule _Door_. The rest of the space will be used for the upper part to be defined in the rule _DoorWall_. Note again the use of _flt(...)_ modifier to define a floating size for a cut.
@@ -141,19 +141,19 @@ The content of the rule _Tile_ should be now quite clear. The middle part is spl
 ```python
 @rule
 def Window():
-	texture("MarekPlainWindow00003.jpg")
+    texture("MarekPlainWindow00003.jpg")
 
 @rule	
 def Door():
-	texture("431px-PL20F1SzczecinPlasticDoorRed.jpg")
+    texture("431px-PL20F1SzczecinPlasticDoorRed.jpg")
 
 @rule
 def SideWall():
-	texture("MarekBrick004.jpg", 0.625, 0.625)
+    texture("MarekBrick004.jpg", 0.625, 0.625)
 
 @rule
 def DoorWall():
-	texture("MarekBrick004.jpg", 0.625, 0.625)
+    texture("MarekBrick004.jpg", 0.625, 0.625)
 ```
 
 We need to consider the rules _Window_, _Door_, _SideWall_, _DoorWall_ to finish the ground floor of the front facade.
