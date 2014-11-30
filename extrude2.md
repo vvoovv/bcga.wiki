@@ -48,12 +48,12 @@ Allowed special words to set a rule or an operator:
 
 Special word | Description
 --- | ---
-section | 
-middle | 
-last | 
-cap1 | 
-cap2 | 
-cap | 
+section | A rule or an operator for all sections.
+middle | A rule or an operator for the middle section parallel to the original shape and coming through _x=0.5_. Only applicable to the symmetrical case _symmetric=True_.
+last | A rule or an operator for the last (closing) section finishing at _x=1_ on the level of the original shape. Only applicable to the non-symmetrical case _symmetric=False_. You don't need to specify coordinates _1,0_ for the closing shape in the non-symmetrical case.
+cap1 | A rule or an operator for the lower cap if _axis=x_ or the left cap if _axis=y_.
+cap2 | A rule or an operator for the upper cap if _axis=x_ or the right cap if _axis=y_.
+cap | A rule or an operator for both lower and upper caps if _axis=x_ or both left and right caps if _axis=y_.
 
 Allowed keyword arguments:
 
