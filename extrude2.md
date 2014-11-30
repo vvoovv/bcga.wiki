@@ -4,7 +4,7 @@ Operator _extrude2(...)_ is best explained by examples. The original rectangular
 
 ![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/extrude2/original_shape.png)
 
-Axis X of the shape coordinate system is oriented along the lower edge of the shape. For _extrude2(...)_ operator the left edge has x coordinate equal to zero and the the right edge hase x coordinate equal to 1.
+Axis _x_ of the shape coordinate system is oriented along the lower edge of the shape. For _extrude2(...)_ operator the left edge has _x_ coordinate equal to zero and the the right edge has _x_ coordinate equal to _1_.
 
 Let's apply _extrude2(...)_ operator with the following signature:
 ```python
@@ -16,3 +16,23 @@ extrude2(
 )
 ```
 ![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/extrude2/symmetric.png)
+
+The extruded shape consists of a number of rectangular sections and lower and upper caps. By default extrusion is generated along _x_ axis of the shape. By default extrusion is created simmetrically relative to the coordinate _0.5_. The first extruded section always starts at _x=0_ on the level of the original shape. The last section always finishes at _x=1_ also on the level of the original shape.
+
+The first section in our example goes till _x=0.2_ and _3_ units from the original shape. This explains the first line of arguments _0.2, 3,_ in our example. The next section starts where the previous one finishes. So the second section in our example starts at _x=0.2_ and 3 units from the original shape and finishes at _x=0.4_ and _5_ units from the original shape. This explains the second line of arguments _0.4, 5,_ in our example. Since the extruded shape is symmetrical by default, the last section is the symmetrical counterpart of the first one. So the last section starts at _x=1-0.2=0.8_ and _3_ units from the original shape and finishes at _x=1_ on the level of the original shape. Similarly the penultimate section is the symmetrical counterpart of the second one. So the penultimate section starts at _x=1-0.4=0.6_ and _5_ units from the original shape and finishes at _x=1-0.2=0.8_ and _3_ units from the original shape.
+
+The middle section parallel to the original shape and the rest of the sections till _x=1_ are always generated automatically for the symmetrical case.
+
+A coordinate along the original shape can take values beyond _0_ and _1_. A coordinate perpendicular to the original shape can take negative values. If all those coordinates are negative, a niche is generated.
+
+After coordinates for extrusion are defined, rules or operators for some sections or caps can be optionally set. The special word _cap1_ sets a rule or an operator for the lower cap. The special word _cap2_ sets a rule or an operator for the upper cap. The special word _cap_ sets a rule or an operator for both lower and upper caps.
+
+In our example we set a rule _MyRule()_ for the upper cap. That rule applies green color to the upper cap.
+
+After optional rule or operator settings keyword arguments can be optionally set.
+
+All allowed special words to set a rule or an operator and all allowed keyword arguments are listed in the tables below.
+
+Allowed special words to set a rule or an operator:
+
+Allowed keyword arguments:
