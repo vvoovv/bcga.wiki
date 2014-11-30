@@ -46,4 +46,21 @@ All allowed special words to set a rule or an operator and all allowed keyword a
 
 Allowed special words to set a rule or an operator:
 
+Special word | Description
+--- | ---
+section | 
+middle | 
+last | 
+cap1 | 
+cap2 | 
+cap | 
+
 Allowed keyword arguments:
+
+Keyword | Default value | Description
+--- | --- | ---
+symmetric | True | 
+axis | x |
+inheritMaterialSection | False | 
+inheritMaterialCap | False |
+inheritMaterialAll | False | 
