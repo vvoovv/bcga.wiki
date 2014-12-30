@@ -1,0 +1,1 @@
+Operator hip_roof(..) is used to create complex extrusions. It can be applied to rectangular shapes only.
