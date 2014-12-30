@@ -1,1 +1,1 @@
-Operator hip_roof(..) is used to create complex extrusions. It can be applied to rectangular shapes only.
+Operator hip_roof(..) creates a [hip roof](http://en.wikipedia.org/wiki/Hip_roof). At the moment it can be applied to [convex polygons](http://en.wikipedia.org/wiki/Convex_and_concave_polygons) only. Support of concave polygons will be implemented later.
