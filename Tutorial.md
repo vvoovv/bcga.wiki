@@ -1,4 +1,6 @@
 ## Installation
+Install Blender from [blender.org](http://www.blender.org/download/) if you don't have it yet.
+
 Download the latest version of the addon from [here](https://github.com/vvoovv/prokitektura-blender/archive/master.zip) and install it via the usual Blender way:
 * _File → User Preferences... → Addons → Install from File..._
 * Find the file in your file system and press _Install from File..._ button
@@ -8,7 +10,17 @@ Download the latest version of the addon from [here](https://github.com/vvoovv/p
 ## Example rule set
 Take a look at the [video](https://www.youtube.com/watch?v=GixKhqrdANs) to see how the example rule set [simple01.py](https://github.com/vvoovv/prokitektura-examples/blob/master/examples/simple01.py) works.
 
-Let's try it ourselves. Activate _Prokitektura_ tab in the Blender Tool shelf. Set the path to the _simple01.py_ in the input field _Rule file_ with the help of the Blender file dialog. Select a building 2D outline. If you don't have one, try to start with the default Blender square. Note, that the default unit of length of Prokitektura is meter. It is also assumed that one Blender unit is equal to one Prokitektura unit. So it doesn't make sense to apply the rule set _simple01.py_ to the default Blender square, since it is too small (2x2 Blender units). Try to apply some scaling to it, so either of its dimensions is equal to at least 10 Blender units.
+Let's try it ourselves. Activate _Prokitektura_ tab in the Blender Tool shelf. Set the path to the _simple01.py_ in the input field _Rule file_ with the help of the Blender file dialog.
+
+The easiest way to set a building 2D outline is via the _Footprint_ combo box:
+
+![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/footprint1.png)
+
+![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/footprint2.png)
+
+Just select a desired size of the initial building footprint and it will be created in the Blender 3D view along with directional light sources. For the purpose of our tutorial select _rectangle 35x15_.
+
+If you are an experienced Blender user, you can create your own building outline. Note, that the default unit of length of Prokitektura is meter. It is also assumed that one Blender unit is equal to one Prokitektura unit. So it doesn't make sense to apply the rule set _simple01.py_ to the default Blender square, since it is too small (2x2 Blender units). Try to apply some scaling to it, so either of its dimensions is equal to at least 10 Blender units.
 
 Press _Apply Prokitektura rule_ to apply the selected rule set _simple01.py_ to the selected building outline. Try to change some parameters listed in the Blender operator panel as shown in the video.
 
