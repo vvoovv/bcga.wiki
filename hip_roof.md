@@ -29,3 +29,25 @@ hip_roof(
     fasciaSize=0.3 # optional: fascia size, default is zero
 )
 ```
+
+Note, that _fasciaSize_ as a parameter defined with the equals sign _=_ must be placed after all the other parameters.
+
+Example:
+```python
+hip_roof(
+    30, # pitch in degrees
+    0.5, # soffit size
+    face>>texture("roof_face.jpg", 1.5, 1.5), # operator for each roof face
+    soffit>>texture("soffit.jpg", 0.6, 0.6), # operator for each soffit
+    fascia>>texture("fascia.jpg", 0.6, 0.6), # operator for each fascia
+    fasciaSize=0.3 # optional: fascia size
+)
+```
+The resulting roofs are shown on the images below depending on the shape of the original polygon for the roof:
+
+![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/roof/hip_roof_01.jpg)
+
+![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/roof/hip_roof_02.jpg)
+
+![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/roof/hip_roof_03.jpg)
+***
