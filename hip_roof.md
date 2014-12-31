@@ -17,7 +17,7 @@ _Fascia_ is the vertical part of a roof overhang. _Fascia_ is shown with green c
 
 Each roof face starts from the corresponding edge of the polygon to which _hip_roof(..)_ is applied.
 
-If pitch, soffit size and fascia size are the same for all edges of the polygon, _hip_roof(..)_ has the signature as in the example below:
+If pitch and soffit size are the same for all edges of the polygon, _hip_roof(..)_ has the signature as in the example below:
 
 ```python
 hip_roof(
@@ -40,7 +40,7 @@ hip_roof(
     face>>texture("roof_face.jpg", 1.5, 1.5), # operator for each roof face
     soffit>>texture("soffit.jpg", 0.6, 0.6), # operator for each soffit
     fascia>>texture("fascia.jpg", 0.6, 0.6), # operator for each fascia
-    fasciaSize=0.3 # optional: fascia size
+    fasciaSize=0.3 # optional: # fascia size
 )
 ```
 The resulting roofs are shown on the images below depending on the shape of the original polygon for the roof:
@@ -51,3 +51,20 @@ The resulting roofs are shown on the images below depending on the shape of the 
 
 ![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/roof/hip_roof_03.jpg)
 ***
+
+If pitch or soffit size differs from edge to edge of the original polygon, just list them consecutively starting from the first edge of the polygon as in the example below:
+```python
+hip_roof(
+    90, 0, # pitch in degrees and soffit size for the first edge of the polygon
+    30, 0.5, # pitch in degrees and soffit size for the second edge of the polygon
+    30, 0.5, # pitch in degrees and soffit size for the third edge of the polygon
+    30, 0.5, # pitch in degrees and soffit size for the fourth edge of the polygon
+    face>>texture("roof_face.jpg", 1.5, 1.5), # operator for each roof face
+    fascia>>texture("soffit.jpg", 0.6, 0.6), # operator for each soffit
+    soffit>>texture("fascia.jpg", 0.6, 0.6), # operator for each fascia
+    fasciaSize=0.3 # fascia size
+)
+```
+Note, that the number of pairs _pitch, soffit size_ must be equal to the number of edges in the original polygon for the roof. So the above example can be applied to a quadrangle only. The resulting roof is shown on the image below:
+
+![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/roof/hip_roof_04.jpg)
