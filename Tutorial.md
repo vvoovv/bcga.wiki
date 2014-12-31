@@ -41,11 +41,11 @@ Here we set some values for the variables used in the rules below. The modifier 
 
 ![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/simple01_01.png)
 
-Everything starts from a 2D building outline. A set of small Python functions called rules is applied to generate a 3D model of the building. Each subsequent rule refines the model and adds additional details. Every rule must have a **@rule** decorator. The initial rule is often called _Lot_. It extrudes the 2D building outline and passes the execution to the next rule called _Building_.
+Everything starts from a 2D building outline. A set of small Python functions called rules is applied to generate a 3D model of the building. Each subsequent rule refines the model and adds additional details. Every rule must have a **@rule** decorator. The initial rule is often called _Begin_. It extrudes the 2D building outline and passes the execution to the next rule called _Building_.
 
 ```python
 @rule
-def Lot():
+def Begin():
     extrude(height)
     Building()
 ```
@@ -66,17 +66,17 @@ def Building():
 
 The _Building_ rule decomposes the extruded 3D shape into a front face, a number of side faces and a top face. The execution is passed to the rules _FrontFacade_, _SideFacade_ and _Roof_ respectively. Here is the list of valid selectors (or keywords) for the _decompose_ operator: _front_, _back_, _left_, _right_, _top_, _bottom_, _side_, _all_. The direction of the face normal in the 3D shape coordinate system is used to determine if the face should be classified as _front_, _back_, _left_, _right_, _top_ or _bottom_ one. The execution is passed to the rule related to the _side_ selector if the face is classified as _front_, _back_, _left_, _right_ one, **and** the related selector is not present in the _decompose_ operator. The execution is passed to the rule related to the _all_ selector, if a more relevant selector is not present in the _decompose_ operator.
 
-_extrude_ operator is often accompanied by _decompose_ operator. It is possible to include selectors for _decompose_ operator inside _extrude_ operator. So we could rewrite our _Lot_ rule in the following way:
+_extrude_ operator is often accompanied by _decompose_ operator. It is possible to include selectors for _decompose_ operator inside _extrude_ operator. So we could rewrite our _Begin_ rule in the following way:
 ```python
 @rule
-def Lot():
+def Begin():
     extrude(height,
         front>>FrontFacade(),
         side>>SideFacade(),
         top>>Roof()
     )
 ```
-As an additional exercise try to replace the original version of _Lot_ rule with the "optimized" one. Note that _Building_ rule becomes unnecessary in that case.
+As an additional exercise try to replace the original version of _Begin_ rule with the "optimized" one. Note that _Building_ rule becomes unnecessary in that case.
 
 ___
 
