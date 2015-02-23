@@ -195,3 +195,9 @@ Here is what we get at the end:
 Note, that the same set of rules can be applied to a more complex 2D building outline:
 
 ![](https://raw.githubusercontent.com/wiki/vvoovv/prokitektura-blender/images/simple01_08.png)
+
+
+## Donations
+If you like Prokitektura, please consider making a donation:
+
+[![Please donate](https://www.paypalobjects.com/en_US/GB/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=ZZ7CHNYKWYYZE)
