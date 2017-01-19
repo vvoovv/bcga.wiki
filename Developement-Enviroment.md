@@ -1,6 +1,6 @@
 # Installation and Configuration
  
-* Install Eclipse IDE for C/C++ Developers from [eclipse.org]()
+* Install Eclipse IDE for C/C++ Developers from [eclipse.org](http://www.eclipse.org)
  
 * Install PyDev with the Eclipse update site following the instructions at [pydev.org](http://pydev.org/manual_101_install.html)
  
